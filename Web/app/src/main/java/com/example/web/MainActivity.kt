@@ -1,4 +1,4 @@
-package com.example.web
+package com.example.web_qr
 
 import android.os.Bundle
 import android.webkit.WebView
@@ -6,6 +6,9 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import android.webkit.WebResourceRequest
+import android.webkit.WebViewClient
+
 
 class MainActivity : AppCompatActivity() {
     lateinit var webview: WebView
@@ -17,7 +20,17 @@ class MainActivity : AppCompatActivity() {
         webview = findViewById<WebView>(R.id.webview)
 
         webview.settings.javaScriptEnabled =true
-        webview.loadUrl("http://192.168.161.128:3001")
+        webview.settings.domStorageEnabled=true
+
+        webview.webViewClient = object : WebViewClient() {
+            override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
+                view.loadUrl(request.url.toString())
+                return true
+            }
+        }
+
+
+        webview.loadUrl("http://192.168.8.110:3001")
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
